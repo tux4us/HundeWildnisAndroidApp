@@ -8,14 +8,14 @@ plugins {
 
 android {
     namespace = "com.hundewildnis.app"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.hundewildnis.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 147
-        versionName = "27.91"
+        versionCode = 148
+        versionName = "27.92"
 
         // API Key aus local.properties laden
         val localProperties = Properties()

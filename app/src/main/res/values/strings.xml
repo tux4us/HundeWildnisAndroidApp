@@ -6107,4 +6107,16 @@ Für die Suche nach Orten in der Nähe und für Umgebungsdaten auf der Karte fra
     <string name="health_form_photo_remove_message">Das Foto wird aus diesem Eintrag entfernt.</string>
     <string name="health_form_photo_remove">Entfernen</string>
     <string name="health_row_photos_format">📷 Fotos: %1$d</string>
+
+    <!-- Navigationshinweise und Erinnerung Standortfreigabe -->
+    <string name="nav_alert_channel_offroute">Navigation: Route verlassen</string>
+    <string name="nav_alert_channel_waypoint">Navigation: Zwischenziel</string>
+    <string name="nav_alert_offroute_title">Route verlassen</string>
+    <string name="nav_alert_offroute_text">Mehr als 30 m Abweichung. Die Route wird neu berechnet.</string>
+    <string name="nav_alert_waypoint_title">Zwischenziel erreicht</string>
+    <string name="nav_alert_waypoint_text">%1$s</string>
+    <string name="nav_paused_notification">Navigation pausiert – Karte öffnen zum Fortsetzen</string>
+    <string name="location_share_resume_channel_name">Standortfreigabe: Erinnerung</string>
+    <string name="location_share_resume_title">Standortfreigabe beendet</string>
+    <string name="location_share_resume_text">Dein Standort wird nicht mehr geteilt. Antippen und die Freigabe wieder einschalten.</string>
 </resources>

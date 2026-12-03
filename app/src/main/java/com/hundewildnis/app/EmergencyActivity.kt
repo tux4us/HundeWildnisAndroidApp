@@ -91,8 +91,8 @@ class EmergencyActivity : SecureBaseActivity() {
         importPhotos(uris)
     }
 
-    private val locationPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-        if (isGranted) {
+    private val locationPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
+        if (results[Manifest.permission.ACCESS_FINE_LOCATION] == true) {
             binding.switchGps.isChecked = true
             requestLocation()
         } else {
@@ -408,7 +408,10 @@ class EmergencyActivity : SecureBaseActivity() {
     @SuppressLint("MissingPermission")
     private fun requestLocation() {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+            locationPermissionLauncher.launch(arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            ))
             return
         }
 

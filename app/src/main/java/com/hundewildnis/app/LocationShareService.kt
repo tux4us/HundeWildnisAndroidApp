@@ -92,15 +92,24 @@ class LocationShareService : Service(), LocationListener {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ServiceCompat.startForeground(
-                this,
-                NOTIFICATION_ID,
-                buildNotification(getString(R.string.location_share_notification_active)),
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
-            )
-        } else {
-            startForeground(NOTIFICATION_ID, buildNotification(getString(R.string.location_share_notification_active)))
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ServiceCompat.startForeground(
+                    this,
+                    NOTIFICATION_ID,
+                    buildNotification(getString(R.string.location_share_notification_active)),
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+                )
+            } else {
+                startForeground(NOTIFICATION_ID, buildNotification(getString(R.string.location_share_notification_active)))
+            }
+        } catch (e: Exception) {
+            // Z. B. Neustart durch das System (START_STICKY), während die App im Hintergrund ist
+            Log.e(TAG, "startForeground fehlgeschlagen: ${e.message}")
+            isServiceRunning = false
+            BootReceiver.showResumeReminder(this)
+            stopSelf()
+            return START_NOT_STICKY
         }
 
         if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION)

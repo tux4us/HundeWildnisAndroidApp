@@ -41,7 +41,8 @@ class NavigationForegroundService : Service() {
         } else {
             startForeground(NOTIFICATION_ID, buildNotification())
         }
-        return START_STICKY
+        // Kein Neustart durch das System: Ohne LocationActivity gibt es keine Navigation
+        return START_NOT_STICKY
     }
 
     override fun onDestroy() {

@@ -12,6 +12,8 @@ import android.location.LocationManager
 import android.content.Context
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
+import android.os.SystemClock
 import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -29,6 +31,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.GridLayoutManager
@@ -104,6 +107,8 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
     // ✅ NEU: Routing Profile & Rerouting-Schutz
     private var routingProfile = "foot-hiking"
     private var isRerouting = false
+    private var lastRerouteAtMs = 0L
+    private var wasOffRoute = false
 
     // ✅ NEU: Geländeanalyse – letzter Wetter-Snapshot für die aktive Route
     private data class WeatherSnapshot(
@@ -127,6 +132,9 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
         private const val LOCATION_PERMISSION_REQUEST_CODE = 1001
         private const val MIN_TIME_BETWEEN_UPDATES = 2000L
         private const val MIN_DISTANCE_CHANGE = 5f
+        private const val NAV_MAX_ACCURACY_M = 40f
+        private const val REROUTE_MIN_INTERVAL_MS = 20_000L
+        private const val REROUTE_WAKELOCK_MS = 40_000L
     }
 
     // ════════════════════════════════════════════════════════
@@ -310,23 +318,44 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
         updateLocation(location)
 
         if (isNavigating) {
+            // Ungenaue Fixes (z. B. Netzwerkortung) lösen keine Navigationsentscheidungen aus
+            if (location.hasAccuracy() && location.accuracy > NAV_MAX_ACCURACY_M) return
+
+            // false bei ausgeschaltetem Bildschirm oder App im Hintergrund
+            val isVisible = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+
             if (!isAtWaypoint) {
                 // Zwischenziel-Ankunft prüfen
                 waypointQueue.firstOrNull()?.let { wp ->
                     val distToWp = calculateDistance(location.latitude, location.longitude, wp.lat, wp.lon)
                     if (distToWp < 25.0 && !waypointReachedDialogShown) {
                         waypointReachedDialogShown = true
-                        isAtWaypoint = true
-                        showWaypointReachedDialog(wp)
+                        NavigationAlerts.waypointReached(this, wp.name)
+                        if (isVisible) {
+                            isAtWaypoint = true
+                            showWaypointReachedDialog(wp)
+                        } else {
+                            // Ohne Bildschirm kann niemand bestätigen: direkt weiter
+                            continueNavigation()
+                        }
                         return
                     }
                 }
 
                 // Route nur neu berechnen wenn Abweichung > 30m
-                if (isDeviatingFromRoute(location) && !isRerouting) {
+                val isOffRoute = isDeviatingFromRoute(location)
+                if (currentRouteData != null) {
+                    if (isOffRoute && !wasOffRoute) NavigationAlerts.offRoute(this)
+                    wasOffRoute = isOffRoute
+                }
+
+                val now = SystemClock.elapsedRealtime()
+                if (isOffRoute && !isRerouting && now - lastRerouteAtMs >= REROUTE_MIN_INTERVAL_MS) {
                     val dest = finalDestination
                     if (dest != null) {
                         isRerouting = true // Schutz vor Mehrfach-Aufrufen
+                        lastRerouteAtMs = now
+                        holdCpuForRouting()
                         if (waypointQueue.isEmpty()) {
                             drawRouteOSRM(location.latitude, location.longitude,
                                 dest.latitude, dest.longitude)
@@ -348,6 +377,9 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
                     }
                 }
 
+                // Karte, Höhenmarker und POI-Liste nur bei sichtbarer App aktualisieren
+                if (!isVisible) return
+
                 // POI-Liste alle 1km aktualisieren
                 val distSinceLastFetch = lastPOIFetchLocation?.let {
                     calculateDistance(it.latitude, it.longitude, location.latitude, location.longitude)
@@ -357,7 +389,7 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
                     currentRouteData?.let { refreshRoutePOIs(it.points, location) }
                 }
             }
-            if (isAtWaypoint) return
+            if (isAtWaypoint || !isVisible) return
 
             centerMapOnLocation(location)
 
@@ -433,6 +465,8 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
         isAtWaypoint = false
         waypointReachedDialogShown = false
         lastPOIFetchLocation = null
+        wasOffRoute = false
+        lastRerouteAtMs = 0L
         finalDestination = GeoPoint(poi.lat, poi.lon)
         binding.btnCurrentLocation.text = getString(R.string.map_btn_stop_navigation)
         clearPOIMarkers()   // ← NEU: Marker ausblenden
@@ -459,6 +493,8 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
 
     private fun stopNavigation() {
         stopNavigationService()
+        NavigationAlerts.cancel(this)
+        wasOffRoute = false
         NavigationForegroundService.savedDestLat = 0.0
         NavigationForegroundService.savedDestLon = 0.0
         isNavigating = false
@@ -1889,7 +1925,8 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
         super.onPause()
         binding.mapView.onPause()
         if (::myLocationOverlay.isInitialized) myLocationOverlay.disableMyLocation()
-        if (isRequestingUpdates) {
+        // Während einer aktiven Navigation laufen die GPS-Updates weiter
+        if (isRequestingUpdates && !isNavigating) {
             locationManager.removeUpdates(this)
             isRequestingUpdates = false
         }
@@ -1923,6 +1960,8 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
     override fun onDestroy() {
         super.onDestroy()
         if (isRequestingUpdates) { locationManager.removeUpdates(this); isRequestingUpdates = false }
+        // Activity beendet, Ziel bleibt gespeichert: Benachrichtigung darf keine laufende Navigation anzeigen
+        if (isNavigating) updateNavNotification(getString(R.string.nav_paused_notification))
     }
 
     override fun onSupportNavigateUp(): Boolean { finish(); return true }
@@ -2650,6 +2689,8 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
         isAtWaypoint               = false
         waypointReachedDialogShown = false
 
+        isRerouting = true
+        holdCpuForRouting()
         lifecycleScope.launch {
             try {
                 val routeData = withContext(Dispatchers.IO) {
@@ -2659,6 +2700,8 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
                 applyNewRoute(routeData, dest)
             } catch (e: Exception) {
                 Log.e("LocationActivity", "Weiternavigation Fehler: ${e.message}")
+            } finally {
+                isRerouting = false
             }
         }
     }
@@ -3067,6 +3110,13 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
         categoryIcon = icon,
         address      = address
     )
+
+    /** Hält die CPU für eine Neuberechnung wach; wird nach Ablauf automatisch freigegeben. */
+    private fun holdCpuForRouting() {
+        val powerManager = getSystemService(POWER_SERVICE) as PowerManager
+        powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "HundeWildnis:Rerouting")
+            .acquire(REROUTE_WAKELOCK_MS)
+    }
 
     private fun startNavigationService(destinationName: String) {
         ContextCompat.startForegroundService(

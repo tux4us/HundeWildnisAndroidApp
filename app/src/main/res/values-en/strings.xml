@@ -6164,4 +6164,16 @@ For searching nearby places and for surroundings data on the map, the app querie
     <string name="health_form_photo_remove_message">The photo will be removed from this entry.</string>
     <string name="health_form_photo_remove">Remove</string>
     <string name="health_row_photos_format">📷 Photos: %1$d</string>
+
+    <!-- Navigationshinweise und Erinnerung Standortfreigabe -->
+    <string name="nav_alert_channel_offroute">Navigation: off route</string>
+    <string name="nav_alert_channel_waypoint">Navigation: waypoint</string>
+    <string name="nav_alert_offroute_title">Off route</string>
+    <string name="nav_alert_offroute_text">More than 30 m off. Recalculating the route.</string>
+    <string name="nav_alert_waypoint_title">Waypoint reached</string>
+    <string name="nav_alert_waypoint_text">%1$s</string>
+    <string name="nav_paused_notification">Navigation paused – open the map to resume</string>
+    <string name="location_share_resume_channel_name">Location sharing: reminder</string>
+    <string name="location_share_resume_title">Location sharing stopped</string>
+    <string name="location_share_resume_text">Your location is no longer shared. Tap and switch sharing on again.</string>
 </resources>

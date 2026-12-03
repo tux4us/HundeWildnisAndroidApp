@@ -201,9 +201,9 @@ class CommunicationActivity : SecureBaseActivity() {
     }
 
     private val locationPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (granted) {
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+        if (results[Manifest.permission.ACCESS_FINE_LOCATION] == true) {
             gpsEnabled = true
             getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().putBoolean(PREF_CMD_GPS, true).apply()
         } else {
@@ -399,7 +399,10 @@ class CommunicationActivity : SecureBaseActivity() {
         binding.switchCommandGps.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked && !hasLocationPermission()) {
                 // Wert wird erst nach erteilter Berechtigung gespeichert (locationPermissionLauncher)
-                locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                locationPermissionLauncher.launch(arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                ))
             } else {
                 gpsEnabled = isChecked
                 getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().putBoolean(PREF_CMD_GPS, isChecked).apply()
