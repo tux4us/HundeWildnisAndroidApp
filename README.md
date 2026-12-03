@@ -6,12 +6,12 @@
 
 [![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://www.android.com/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-100%25-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Version](https://img.shields.io/badge/Version-27.8%20Build%20145-C9A84C?style=flat-square)](#)
+[![Version](https://img.shields.io/badge/Version-27.92%20Build%20148-C9A84C?style=flat-square)](#)
 [![License](https://img.shields.io/badge/Lizenz-GPL--3.0--or--later-5C8A3C?style=flat-square)](LICENSE)
 [![No Google Services](https://img.shields.io/badge/Google%20Services-keine-brightgreen?style=flat-square)](#-datenschutz--sicherheit)
 [![F-Droid](https://img.shields.io/badge/F--Droid-ready-lightgrey?style=flat-square)](https://f-droid.org/)
 
-> 🔒 **100 % Datenschutz** · Kein Tracking · Kein Datenabfluss · Keine Werbung · Keine Google Services · DSGVO-konform
+> 🔒 **Datenschutz** · Kein Tracking · Keine Werbung · Keine Google Services · Nutzerdaten lokal auf dem Gerät · DSGVO-konform
 
 **Eine 100 %ige Eigenentwicklung der HundeWildnisSchule Manuela Ulbricht und Peter Jörg Ulbricht GbR, Freital**
 
@@ -41,7 +41,7 @@
 
 ## 📱 Über die App
 
-Die HundeWildnis App ist ein mobiler Begleiter für den Alltag mit dem Hund – vom täglichen Training über Nasenarbeit, Vitalwertmessung und Erste Hilfe bis zu GPS-Navigation und Wetteranalyse. Alle Funktionsbereiche teilen eine gemeinsame Datenbasis: die Hunde-Profile.
+Die HundeWildnis App ist ein mobiler Begleiter für den Alltag mit dem Hund – vom täglichen Training über Nasenarbeit, Vitalwertmessung und Erste Hilfe bis zu GPS-Navigation und Wetteranalyse. Die Oberfläche ist auf Deutsch und Englisch verfügbar. Alle Funktionsbereiche teilen eine gemeinsame Datenbasis: die Hunde-Profile.
 
 **Kernprinzipien:**
 - Alle Nutzerdaten bleiben lokal auf dem Gerät – keine Cloud-Pflicht
@@ -55,16 +55,16 @@ Die HundeWildnis App ist ein mobiler Begleiter für den Alltag mit dem Hund – 
 
 | Merkmal | Details |
 |---|---|
-| Datenhaltung | 100 % lokal, keine Cloud-Pflicht |
+| Datenhaltung | Lokal auf dem Gerät, keine Cloud-Pflicht |
 | Tracking | Keines |
 | Werbung | Keine |
 | Analytics | Keine |
 | Google Services | Nicht verwendet |
-| Screenshot-Schutz | `FLAG_SECURE` in `SecureBaseActivity` auf allen sensitiven Screens |
+| Screenshot-Schutz | `FLAG_SECURE` über `SecureBaseActivity` |
 | API-Verbindungen | Ausschließlich HTTPS/TLS |
 | Zugangsdaten | AES256-GCM-verschlüsselt via `EncryptedSharedPreferences` |
-| Datenweitergabe | Nur auf aktive Nutzer-Aktion (PDF, GPX, Share) |
-| Compliance | DSGVO-konform |
+| Datenweitergabe | Nur durch vom Nutzer ausgelöste oder aktivierte Funktionen (PDF/GPX/Teilen, WebDAV-Sync, Standortfreigabe) |
+| Externe Dienste | Karte, Ortssuche, Routing und Wetter übermitteln die dafür nötigen Daten (u. a. Koordinaten, IP-Adresse) an den jeweiligen Dienst; Einzelheiten in der Datenschutzerklärung |
 
 ---
 
@@ -105,6 +105,7 @@ Erreichbar über das Drei-Punkte-Symbol rechts oben in der Toolbar – auf der S
 | Kachel | Kernfunktionen | Unterfunktionen |
 |---|---|---|
 | ⏱️ Tempo-Trainer | GPS-Geschwindigkeitsüberwachung als Hintergrunddienst | Limits 2,5/3,0/4,0 km/h laufend wechselbar · Vibration/Ton bei Überschreitung separat schaltbar · Live-Diagramm · Messintervall 30/60 s · eigenes Untermenü (Anleitung/Berechtigungen/Über) · Historie mit Löschfunktion · Export PDF/GPX/Teilen |
+| 🔈 Lautstärke-Trainer | Schätzt die Lautstärke der eigenen Stimme und ordnet sie einer Sprechweise-Stufe zu | Kalibrierung erforderlich · 4 Stufen von A1 (unter 60 dB(A)) bis A4 (über 80 dB(A)) · Verlauf · PDF-Export · Schätzwert, kein Messgerät nach DIN EN 61672 |
 | 🗣️ Sprach-Trainer | Stimmfrequenzanalyse, 5 Zielfrequenzen (108/216/324/432/648 Hz, ±5 Hz) · Erkennung und Zählung eigener Kommandos – **siehe Detailabschnitt unten** | Ganzheitliches oder Fokus-Training · Vibration/Ton unabhängig schaltbar, mit Testtaste · manuelle Mikrofon-Kalibrierung mit Live-Pegel · Kommandos einsprechen und verwalten · Kommandoerkennung mit 5-Sekunden-Regel · optionale GPS-Wegstrecke zwischen Kommandos · Hintergrundbetrieb bei ausgeschaltetem Bildschirm · Statistik je Sitzung · PDF-Export, Historie |
 | ⏲️ Intervall-Timer | Konfigurierbarer Intervall-Timer | Aktiv/Pause 10–120 s, 1–20 Runden, Abkühlphase 0–300 s · 6 Schnellprofile (Standard/Welpe/Senior/Energiegeladen/Arbeitshund/Tierschutzhund) · automatischer Vorschlag nach Wesensmerkmalen · Ton/Vibration je Phase · Historie · Übergabe ans Trainingstagebuch |
 | 📔 Trainingstagebuch | 18 Trainingskategorien je Hund, Wochenstatistik auf Hundekarte | Session-Erfassung (Dauer/Wiederholungen, Erfolg, Ablenkung, Schwierigkeit, Ort, Wetter, GPS, Notiz) · Fortschritt 0–100 % mit 5 Trainingsständen · Trend/Streak/Konsistenz · automatische Meilensteine · PDF-/CSV-Export gesamt, vollständiges Löschen je Hund |
@@ -154,15 +155,15 @@ Der Beratungs-Wizard führt durch fünf Bildschirme mit Fortschrittsanzeige:
 | Kachel | Kernfunktionen | Unterfunktionen |
 |---|---|---|
 | 📝 Tagesnotizen | Notizen mit Text, Foto, Geodaten | Automatischer Wetter-/GPS-Abruf · Kamera/Galerie · PDF-/GPX-Export, Teilen, Löschen · Historie |
-| 🌦️ Revier-Wetter | Umfassender Wetterbericht (OpenWeatherMap oder Open-Meteo, jeweils mit eigenem Zugang; ohne Zugang erscheint ein Hinweis). Mit OpenWeatherMap (kostenloser Tarif) entfallen UV, Sonnenscheindauer, Pollen und die Gewitter-Vorhersage | Temperatur/Wind/Luftdruck/UV · Pfotenwetter-Index · Tageslicht/Mondphase · 24h-/7-Tage-Vorschau · Luftqualität/Pollen · Wetter-Favoriten |
+| 🌦️ Revier-Wetter | Umfassender Wetterbericht (OpenWeatherMap oder Open-Meteo, jeweils mit eigenem Zugang; ohne Zugang erscheint ein Hinweis). Mit OpenWeatherMap (kostenloser Tarif) entfallen UV, Sonnenscheindauer, Pollen und die Gewitter-Vorhersage | Temperatur/Wind/Luftdruck/UV · Pfotenwetter-Index · Tageslicht/Mondphase · 24h-/7-Tage-Vorschau · Luftqualität/Pollen · Wetter-Favoriten · Ortssuche · animierter Wetterhintergrund (abschaltbar) |
 | ⛈️ Gewitterwarner | Zwei Funktionen: Blitz-Donner-Distanzrechner (offline) + Gewitterrisiko-Vorhersage | Zeitmessung Blitz→Donner, Ampel-Einstufung, Trend/Näherungsgeschwindigkeit/ETA bei Folgemessungen |
-| 🗺️ Revier-Navigation | OSM-Karte, POI-Suche, Routing – **siehe Detailabschnitt unten** | 34 POI-Kategorien (3 km, Gewitterschutz 5 km) mit Untertyp-Erkennung und Flächen-/Wege-Umrissen · Routing Fuß/Fahrrad/Auto · Live-Rerouting · Favoriten · Zoom-Buttons, umschaltbares Bedienfeld |
-| 🧭 Kompass | Digitale Orientierung + Himmelsberechnung – s. Abschnitt „Was ist neu" | Sensor-Fallback-Kette · Sonne/Mond/Polaris-Anzeige inkl. Großer-Wagen-Uhrzeiger, alle 30 s aktualisiert, vollständig offline berechnet |
-| ⛰️ Höhenmesser | GPS- und Barometer-Höhe | Automatische Kalibrierung über GPS-Startwert · QNH-Abruf für höhere Genauigkeit |
+| 🗺️ Revier-Navigation | OSM-Karte, POI-Suche, Routing – **siehe Detailabschnitt unten** | 34 POI-Kategorien (3 km, Gewitterschutz 5 km) mit Untertyp-Erkennung und Flächen-/Wege-Umrissen · Routing Fuß/Fahrrad/Auto · Zwischenziele · Neuberechnung bei Abweichung, auch bei ausgeschaltetem Bildschirm · Favoriten · Zoom-Buttons, umschaltbares Bedienfeld |
+| 🧭 Kompass | Digitale Orientierung + Himmelsberechnung | Sensor-Fallback-Kette · Sonne/Mond/Polaris-Anzeige inkl. Großer-Wagen-Uhrzeiger, alle 30 s aktualisiert, vollständig offline berechnet |
+| ⛰️ Höhenmesser | GPS- und Barometer-Höhe | Automatische Barometer-Kalibrierung über die GPS-Höhe · ohne Abfrage externer Dienste (Standardatmosphäre 1013,25 hPa bis zur Kalibrierung) |
 
 ##### Revier-Navigation im Detail
 
-**Zweck:** Ersetzt eine kommerzielle Navigations-App für die konkreten Bedürfnisse beim Gassigehen und Wandern mit Hund – wo ist der nächste Wasserzugang, wo herrscht Leinenzwang, wo ist ein Tierarzt in der Nähe, wie komme ich dorthin – ohne Google-Konto und ohne dass der eigene Standort an einen kommerziellen Anbieter übermittelt wird.
+**Zweck:** Ersetzt eine kommerzielle Navigations-App für die konkreten Bedürfnisse beim Gassigehen und Wandern mit Hund – wo ist der nächste Wasserzugang, wo herrscht Leinenzwang, wo ist ein Tierarzt in der Nähe, wie komme ich dorthin – ohne Google-Konto. Für Kartenkacheln, Ortssuche, Routing und das Wetter am Ziel werden die nötigen Daten an die jeweiligen Dienste übermittelt.
 
 - **Kartendarstellung:** OpenStreetMap-Kachelkarte (OSMDroid), eigener Standort als Marker, feste Zoom-Buttons zusätzlich zur Zwei-Finger-Geste, Kompass-Ausrichtung
 - **POI-Suche:** Auswahl einer von 34 Kategorien (Kategorienraster mit Icon und Farbe) → automatische Abfrage aller passenden Punkte, Wege und Flächen im Umkreis von 3 km (Gewitterschutz 5 km) über die Overpass-API; Ergebnisse erscheinen sowohl als Karten-Overlay als auch als sortierte Liste (nach Entfernung)
@@ -170,28 +171,38 @@ Der Beratungs-Wizard führt durch fünf Bildschirme mit Fortschrittsanzeige:
 - **Flächen und Wege als echte Umrisse:** Naturschutzgebiete, Wanderwege oder Zeltplätze werden nicht als einzelner Punkt, sondern als tatsächliche Fläche (Polygon) bzw. Linie (Polyline) auf der Karte eingezeichnet
 - **Textsuche:** freie Ortssuche zusätzlich zur Kategoriensuche
 - **Favoriten:** beliebige Punkte dauerhaft speichern, frei sortierbar per Drag-and-Drop, als eigene Kategorie im Raster
-- **Routing:** drei Profile – Fuß, Fahrrad (Geschwindigkeitsschätzung realistisch auf 10 km/h für die Begleitung eines Hundes gedeckelt), Auto; die Route wird entlang des tatsächlichen Wegverlaufs berechnet (nicht Luftlinie) und zeigt den Wegbelag farblich codiert an; weicht man während der laufenden Navigation mehr als 30 m von der Route ab, wird automatisch neu berechnet
+- **Routing:** drei Profile – Fuß, Fahrrad (Geschwindigkeitsschätzung realistisch auf 10 km/h für die Begleitung eines Hundes gedeckelt), Auto; die Route wird entlang des tatsächlichen Wegverlaufs berechnet (nicht Luftlinie) und zeigt Höhenprofil sowie Anteile von Wegbelag und Wegtyp an; weicht man während der laufenden Navigation mehr als 30 m von der Route ab, wird automatisch neu berechnet
+- **Zwischenziele:** während der Navigation lassen sich weitere Punkte als Zwischenziel einfügen
+- **Navigation bei ausgeschaltetem Bildschirm:** GPS und Neuberechnung laufen über einen Vordergrunddienst weiter. Beim Verlassen der Route und beim Erreichen eines Zwischenziels vibriert das Gerät über eine Benachrichtigung; Zwischenziele werden dabei ohne Bestätigung übernommen. Standortwerte mit mehr als 40 m Ungenauigkeit werden ignoriert, neu berechnet wird höchstens alle 20 Sekunden
+- **Grenzen:** keine Abbiegehinweise. Die Vibration setzt die Benachrichtigungsberechtigung voraus und kann durch „Nicht stören“ unterdrückt werden; Akkuoptimierungen mancher Hersteller können GPS drosseln. Beim Verlassen der Kartenansicht pausiert die Navigation
 - **Live-Standort teilen:** der aktuelle Standort lässt sich jederzeit als Link über die Android-Teilen-Funktion versenden
 
-**Untertyp-Erkennung (neu in 20.2):** Sammelkategorien wie „Notfall" fassen sehr unterschiedliche Objekte zusammen; die App leitet automatisch eine präzise Bezeichnung ab (z. B. „Defibrillator (AED)", „Hydrant", „Rettungswache", „Notruftelefon", „Arztpraxis") statt jeden Treffer nur „Notfall" zu nennen – im Ernstfall entscheidend, um schnell den richtigen Punkt zu erkennen.
+**Untertyp-Erkennung:** Sammelkategorien wie „Notfall" fassen sehr unterschiedliche Objekte zusammen; die App leitet automatisch eine präzise Bezeichnung ab (z. B. „Defibrillator (AED)", „Hydrant", „Rettungswache", „Notruftelefon", „Arztpraxis") statt jeden Treffer nur „Notfall" zu nennen – im Ernstfall entscheidend, um schnell den richtigen Punkt zu erkennen.
 
 #### Gruppe 4 – Hund, Sicherheit und Notfall
 | Kachel | Kernfunktionen | Unterfunktionen |
 |---|---|---|
-| 🐕 Stammdaten | Beliebig viele Hundeprofile | Basis-/Identifikations-/Gesundheits-/Kontaktdaten · Timelinetracker (gemeinsame Lebenszeit mit dem Hund inclusive aller mit der App aufgenommenenen Aktivitäten und Situationen) · Läufigkeitstracker · 6 Wesensmerkmal-Skalen, 11 Schnellprofile · Export (Text/QR/PDF/GPX) · eigenständige Notfallmeldung ab Profilkarte |
+| 🐕 Stammdaten | Beliebig viele Hundeprofile | Basis-/Identifikations-/Gesundheits-/Kontaktdaten · Gemeinsame Zeit · Timeline · Gesundheitskalender · Vitalwerte · Läufigkeitstracker · 6 Wesensmerkmal-Skalen, 11 Schnellprofile · Export (Text/QR/PDF/GPX) · eigenständige Notfallmeldung ab Profilkarte |
 | ❤️ Pulscheck | Geführte Puls-/Atemfrequenzmessung | 15-s-Countdowns mit automatischer Hochrechnung · Bewertung nach Schulterhöhe · Kapillarfüllzeit, Schleimhautfarbe, Bewusstsein, Belastungsszenario · Übernahme in Notfallmeldung · Verlauf, CSV-Export |
 | 🔍 Zeckenlupe | Digitale Lupe (Camera2 API) | 3 Filter (Wärmebild/Invertierung/Hoher Kontrast) · Antipp-Fokus · Freeze-Frame · Speichern in Galerie |
 | 🌿 Gefahrenpflanzen | Offline-Datenbank, 55 Giftpflanzen | Saisonale Warnung · Textsuche, Toxizitäts-Filter, Saisonal-Umschalter · eigene Fotos je Pflanze · Verknüpfung mit Notfall-Assistent |
 | 📍 Standortfreigabe | WebDAV-basierte Geräteortung – **siehe Detailabschnitt unten** | Bewegungsbasierte Uploads mit Heartbeat-Fallback · Akkustand-Anzeige · frei wählbares Geräte-Label · Karte mit Stale-Markierung · Routing zum Standort |
 | 🚨 NOTFALL | Vierstufiger Erste-Hilfe-Assistent – **siehe Detailabschnitt unten** | Hund wählen → Unfall/Erkrankung → 17 Notfalltypen → Symptom-Check → Anleitung mit HLW-Timer und Countdown-Timer je nach Bedarf · Notfallmeldung mit PDF-Export |
 
+##### Stammdaten im Detail
+
+- **Gemeinsame Zeit:** zeigt, wie lange Mensch und Hund zusammenleben, ab Geburt, Kauf, Adoption oder Pflegestelle (ohne eigenes Startdatum ab Geburtsdatum)
+- **Timeline:** führt Training, Nasenarbeit, Spiel und Spaß, Intervall-Timer, Vitalwerte, Läufigkeit und weitere Einträge chronologisch zusammen, mit Filtern nach Kategorie und Zeitraum, eigenen Einträgen und CSV-/PDF-Export
+- **Gesundheitskalender:** Beobachtungen mit Kategorie, Symptomen, Schweregrad und Verlauf; Notfallmeldungen werden mit angezeigt
+
 ##### Standortfreigabe im Detail
 
 **Zweck:** Beim gemeinsamen Wandern oder Trainieren in unübersichtlichem Gelände, bei getrennten Gruppen oder wenn eine Person mit dem Hund allein unterwegs ist, erlaubt diese Funktion es vertrauten Personen (z. B. Trainingspartnern, Familienmitgliedern), den eigenen Standort in Echtzeit mitzuverfolgen – etwa um sich im Wald wiederzufinden, im Ernstfall schnell Hilfe schicken zu können, oder um bei einer verabredeten Route zu sehen, wie weit jemand ist. Die Übertragung läuft ausschließlich über einen selbst gewählten WebDAV-Server, nicht über einen Standort-Dienst eines Drittanbieters.
 
 - Ohne hinterlegte WebDAV-Zugangsdaten ist die Funktion gesperrt und verlinkt direkt zu den WebDAV-Einstellungen
-- Nach Aktivierung läuft im Hintergrund ein Dienst, der den eigenen Standort automatisch überträgt und die Standorte anderer, ebenfalls freigebender Geräte abruft und auf einer Karte anzeigt
-- **Bewegungsbasierte Übertragung (überarbeitet in 20.2):** ein Upload erfolgt alle 60 Sekunden nur bei tatsächlicher Bewegung von mehr als 15 Metern; bei größerer Bewegung (> 20 m) sofort; im Stillstand nur alle 5 Minuten ein kurzes Status-Signal (Heartbeat), damit andere weiterhin erkennen können, dass das Gerät online ist – das schont spürbar den Akku, ohne dass bei aktiver Bewegung Genauigkeit verloren geht
+- Nach Aktivierung läuft im Hintergrund ein Dienst, der den eigenen Standort automatisch überträgt; die Karte der Standortfreigabe zeigt die Standorte anderer, ebenfalls freigebender Geräte
+- Nach einem Geräteneustart startet die Freigabe nicht selbstständig: Eine Benachrichtigung erinnert daran, sie wieder einzuschalten
+- **Bewegungsbasierte Übertragung:** ein Upload erfolgt alle 60 Sekunden nur bei tatsächlicher Bewegung von mehr als 15 Metern; bei größerer Bewegung (> 20 m) sofort; im Stillstand nur alle 5 Minuten ein kurzes Status-Signal (Heartbeat), damit andere weiterhin erkennen können, dass das Gerät online ist – das schont spürbar den Akku, ohne dass bei aktiver Bewegung Genauigkeit verloren geht
 - Jedes angezeigte Gerät zeigt zusätzlich seinen aktuellen **Akkustand** an, damit rechtzeitig erkennbar ist, wenn ein Gerät bald offline gehen könnte
 - Standorte, die seit mehr als 10 Minuten nicht aktualisiert wurden, werden auf der Karte grau (veraltet) dargestellt
 - Direktes Routing zu einem freigegebenen Standort ist mit einem Tap möglich (Fuß/Fahrrad/Auto)
@@ -233,7 +244,7 @@ Die Kachel **Kurse** (41 Kurse mit Lektionen, in der App gespeichert, ohne Inter
 #### Gruppe 6 – App-Service
 | Kachel | Kernfunktionen | Unterfunktionen |
 |---|---|---|
-| 📦 Backup | Sicherung, Wiederherstellung, Synchronisation | Backup erstellen · Wiederherstellen (3 Merge-Modi) · WebDAV-Sync (Hub-and-Spoke, 14 selektive Datenbereiche) · Standortfreigabe-Zugriff · Speicher bereinigen |
+| 📦 Backup | Sicherung, Wiederherstellung, Synchronisation | Backup erstellen · Wiederherstellen (3 Merge-Modi) · WebDAV-Sync (Hub-and-Spoke, 15 selektive Datenbereiche) · Standortfreigabe-Zugriff · Speicher bereinigen |
 | 💛 Freiwillige Unterstützung | Freiwillige Finanzierung (ohne Gegenleistung) | PayPal · Buy Me a Coffee (Zahlung beim jeweiligen Anbieter, dessen Bedingungen gelten) · kostenlos: bewerten, teilen |
 
 ---
@@ -254,9 +265,9 @@ Durchgehend sichtbare Navigationsleiste am unteren Bildschirmrand mit drei Eintr
 
 ```
 Sprache          Kotlin 100 %
-Android          7.0 – 15  (API 24 – 36)
-Version          27.8 (Build 145)
-Architektur      MVVM + Kotlin Coroutines
+Android          7.0 – 16  (API 24 – 36)
+Version          27.92 (Build 148)
+Architektur      Activity-basiert + Kotlin Coroutines
 UI               Android Views · ViewBinding · Material Design
 ```
 
@@ -266,6 +277,8 @@ UI               Android Views · ViewBinding · Material Design
 | Routing | OpenRouteService (Fuß/Fahrrad/Auto) |
 | Wetter | Anbieter-Auswahl in „Dienste & Server“: OpenWeatherMap (eigener Schlüssel) oder Open-Meteo (eigene Adresse/Schlüssel); kein vorbelegter Dienst |
 | Gelände / POI | Overpass API (OpenStreetMap) |
+| Ortssuche | Nominatim (OpenStreetMap) |
+| QR-Code | ZXing |
 | Astronomische Berechnung | Eigene Implementierung nach Jean Meeus (`SkyCalculator`) |
 | Diagramme | MPAndroidChart |
 | Kamera | Camera2 API |
@@ -287,21 +300,21 @@ UI               Android Views · ViewBinding · Material Design
 | Berechtigung | Verwendung |
 |---|---|
 | `INTERNET` | Wetter, Karte, WebDAV-Sync |
-| `ACCESS_FINE_LOCATION` | Navigation, Wetter, Nasenarbeit-Karte, Tempo-Trainer, Kompass (Himmelsberechnung), Standortfreigabe, Sprach-Trainer (optionale Wegstrecke zwischen Kommandos) |
+| `ACCESS_FINE_LOCATION` | Navigation, Orte in der Nähe, Standortfreigabe, Tempo-Trainer, Sprach-Trainer (optionale Wegstrecke), Notfallmeldung, Tagesnotizen, Trainingstagebuch, Nasenarbeit, Wetter, Gewitterwarner, Aktivitätskalender, Kompass, Höhenmesser |
 | `ACCESS_COARSE_LOCATION` | Standort-Fallback |
 | `ACCESS_NETWORK_STATE` | Netzwerk-Bedingung der WebDAV-Synchronisation (WorkManager: Verbindung bzw. nur WLAN) |
 | `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_LOCATION` | GPS-Tracking (Tempo-Trainer, Standortfreigabe, Navigation, Sprach-Trainer) |
 | `FOREGROUND_SERVICE_MICROPHONE` | Sprach-Trainer: Messung bei ausgeschaltetem Bildschirm |
 | `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Podcast-Wiedergabe im Hintergrund |
-| `WAKE_LOCK` | Prozessor aktiv halten bei Sprach-Trainer-Messung, Standortfreigabe und Podcast-Wiedergabe |
+| `WAKE_LOCK` | Prozessor aktiv halten bei Sprach-Trainer-Messung, Standortfreigabe, Podcast-Wiedergabe und Neuberechnung der Route |
 | `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Hinweis zur Ausnahme von der Akkuoptimierung (Standortfreigabe) |
-| `RECEIVE_BOOT_COMPLETED` | Standortfreigabe nach Geräteneustart wieder starten, falls sie zuvor aktiv war |
-| `CAMERA` | Zeckenlupe, Fotos für Notizen, Notfall-PDF, Gefahrenpflanzen |
-| `RECORD_AUDIO` | Sprach-Trainer (Frequenzanalyse, Mikrofon-Kalibrierung, Aufnahme und Erkennung eigener Kommandos – ausschließlich lokal) |
-| `POST_NOTIFICATIONS` | Tempo-Trainer-Warnungen, Läufigkeits-Erinnerungen, WebDAV-Synchronisation |
-| `VIBRATE` | Feedback in Sprach-Trainer, Entspannung, Intervall-Timer |
-| `READ_EXTERNAL_STORAGE` | Backup-Import, Foto-Auswahl |
-| `WRITE_EXTERNAL_STORAGE` | Backup-Export, PDF/GPX-Export |
+| `RECEIVE_BOOT_COMPLETED` | Erinnerung nach Geräteneustart, falls die Standortfreigabe zuvor aktiv war |
+| `CAMERA` | Zeckenlupe, Fotos für Notizen, Notfall-PDF, Gefahrenpflanzen, Nasenarbeit |
+| `RECORD_AUDIO` | Sprach-Trainer (Frequenzanalyse, Kalibrierung, Aufnahme und Erkennung eigener Kommandos) und Lautstärke-Trainer – ausschließlich lokal |
+| `POST_NOTIFICATIONS` | Navigationshinweise, Vordergrunddienste, Tempo-Trainer-Warnungen, Läufigkeits- und Trainingserinnerungen, Standortfreigabe, WebDAV-Synchronisation |
+| `VIBRATE` | Feedback in Navigation, Tempo-Trainer, Sprach-Trainer, Entspannung, Intervall- und Notfall-Timern |
+| `READ_EXTERNAL_STORAGE` (bis Android 12L) | Backup-Import, Foto-Auswahl |
+| `WRITE_EXTERNAL_STORAGE` (bis Android 9) | Backup-Export, PDF/GPX-Export |
 
 ---
 
