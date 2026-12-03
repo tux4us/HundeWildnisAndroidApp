@@ -11,7 +11,7 @@
 [![No Google Services](https://img.shields.io/badge/Google%20Services-keine-brightgreen?style=flat-square)](#-datenschutz--sicherheit)
 [![F-Droid](https://img.shields.io/badge/F--Droid-ready-lightgrey?style=flat-square)](https://f-droid.org/)
 
-> 🔒 **Datenschutz** · Kein Tracking · Keine Werbung · Keine Google Services · Nutzerdaten lokal auf dem Gerät · DSGVO-konform
+> 🔒 **Datenschutz** · Kein Tracking · Keine Werbung · Keine Google Services · Nutzerdaten lokal auf dem Gerät · eigene Cloudeinbindung optional · weitere Dienste optional
 
 **Eine 100 %ige Eigenentwicklung der HundeWildnisSchule Manuela Ulbricht und Peter Jörg Ulbricht GbR, Freital**
 
