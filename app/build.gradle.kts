@@ -14,8 +14,8 @@ android {
         applicationId = "com.hundewildnis.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 148
-        versionName = "27.92"
+        versionCode = 149
+        versionName = "27.93"
 
         // API Key aus local.properties laden
         val localProperties = Properties()

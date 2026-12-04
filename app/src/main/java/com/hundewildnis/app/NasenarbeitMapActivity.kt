@@ -335,7 +335,7 @@ class NasenarbeitMapActivity : SecureBaseActivity(), LocationListener {
      * Accept-Header, User-Agent-Version und Timeouts sind identisch.
      */
     private suspend fun fetchOrsRoute(from: GeoPoint, to: GeoPoint): List<GeoPoint> {
-        val url = "https://api.openrouteservice.org/v2/directions/foot-hiking/geojson"
+        val url = "${AppNetwork.ORS_DIRECTIONS_URL}/foot-hiking/geojson"
 
         val body = JSONObject().apply {
             put("coordinates", JSONArray().apply {
@@ -384,7 +384,7 @@ class NasenarbeitMapActivity : SecureBaseActivity(), LocationListener {
     /** Fallback: minimaler Request ohne optionale Felder */
     private suspend fun fetchOrsRouteFallback(from: GeoPoint, to: GeoPoint): List<GeoPoint> {
         return try {
-            val url  = "https://api.openrouteservice.org/v2/directions/foot-hiking/geojson"
+            val url  = "${AppNetwork.ORS_DIRECTIONS_URL}/foot-hiking/geojson"
             val body = JSONObject().apply {
                 put("coordinates", JSONArray().apply {
                     put(JSONArray().apply { put(from.longitude); put(from.latitude) })

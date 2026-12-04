@@ -685,7 +685,7 @@ class LocationShareActivity : SecureBaseActivity() {
         }
 
         val conn = java.net.URL(
-            "https://api.openrouteservice.org/v2/directions/$profile/geojson"
+            "${AppNetwork.ORS_DIRECTIONS_URL}/$profile/geojson"
         ).openConnection() as java.net.HttpURLConnection
 
         conn.requestMethod = "POST"

@@ -7,6 +7,9 @@ import java.net.HttpURLConnection
  */
 object AppNetwork {
 
+    /** Basis-URL für das Routing (OpenRouteService unter der HeiGIT-API). */
+    const val ORS_DIRECTIONS_URL = "https://api.heigit.org/openrouteservice/v2/directions"
+
     /**
      * Kennung gegenüber externen Diensten. Die Nutzungsrichtlinien von OpenStreetMap
      * (Nominatim, Overpass) verlangen eine eindeutige Kennung mit Kontaktmöglichkeit.

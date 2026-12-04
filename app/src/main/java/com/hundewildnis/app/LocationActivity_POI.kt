@@ -842,7 +842,7 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
     ): RouteData {
 
         val apiKey = AppSettings(this).getOrsApiKey()
-        val url    = "https://api.openrouteservice.org/v2/directions/$routingProfile/geojson"
+        val url    = "${AppNetwork.ORS_DIRECTIONS_URL}/$routingProfile/geojson"
 
         val bodyObj = JSONObject().apply {
             put("coordinates", JSONArray().apply {
@@ -2712,7 +2712,7 @@ class LocationActivity : SecureBaseActivity(), LocationListener {
         toLat: Double, toLon: Double
     ): RouteData {
         val apiKey = AppSettings(this).getOrsApiKey()
-        val url    = "https://api.openrouteservice.org/v2/directions/$routingProfile/geojson"
+        val url    = "${AppNetwork.ORS_DIRECTIONS_URL}/$routingProfile/geojson"
 
         val coords = JSONArray().apply {
             put(JSONArray().apply { put(fromLon); put(fromLat) })
